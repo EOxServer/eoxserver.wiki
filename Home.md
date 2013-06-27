@@ -1,4 +1,4 @@
-# EOxServer is a server for Earth Observation (EO) data
+<!-- --- title: EOxServer is a server for Earth Observation (EO) data -->
 
 EOxServer's mission: *_To provide an Open Source software framework to ease the online provision of big Earth Observation data archives via Open Standard services for efficient exploitation by users._*
 
