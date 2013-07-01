@@ -29,4 +29,4 @@ Please refer to the [installation guide](http://eoxserver.org/doc/en/users/insta
 * https://github.com/EOxServer/eoxserver
 * Maintained branches are 0.3 and 0.2
 
-# [Past Releases (Link)|PastReleases]
+# [[Past Releases (Link)|PastReleases]]
