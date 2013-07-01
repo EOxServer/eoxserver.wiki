@@ -1,4 +1,4 @@
-Current releases are available from the [[Download|download page]].
+Current releases are available from the [[download page|Download]].
 
 # 0.3 Releases
 
