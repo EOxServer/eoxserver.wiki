@@ -70,6 +70,7 @@ Development discussions take place at the RfcDiscussions page and sub-pages. Fee
 * [Jenkins Continuous Integration](http://jenkins.eox.at)
 * [[MapServer Integration|MapServerIntegration]]
 * [[ESA Summer of Code in Space (SOCIS) Ideas|SocisIdeas]]
+* [[RFC Discussions|RfcDiscussions]]
 * ...
 
 <!--
