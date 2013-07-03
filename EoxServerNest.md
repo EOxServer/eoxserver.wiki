@@ -7,12 +7,12 @@ EOxServer heavily relies on the [Geospatial Data Abstraction Library (GDAL)](htt
 The links below provide downloads for the EOxServer_NEST branch.
 
 2012-05-07 - 0.2.0
-* [export:downloads/EOxServer_NEST/EOxServer_NEST-0.2.0.tar.gz EOxServer_NEST-0.2.0.tar.gz] ([export:downloads/EOxServer_NEST/EOxServer_NEST-0.2.0.md5 md5]) (9MB)
-* [export:downloads/EOxServer_NEST/EOxServer_NEST_autotest-0.2.0.tar.gz EOxServer_NEST_autotest-0.2.0.tar.gz] ([export:downloads/EOxServer_NEST/EOxServer_NEST_autotest-0.2.0.md5 md5]) (69MB)
-* [export:downloads/EOxServer_NEST/EOxServer_NEST_schemas-0.2.0.tar.gz EOxServer_NEST_schemas-0.2.0.tar.gz] ([export:downloads/EOxServer_NEST/EOxServer_NEST_schemas-0.2.0.md5 md5]) (6MB)
-* [export:downloads/EOxServer_NEST/EOxServer_NEST_full-0.2.0.tar.gz EOxServer_NEST_full-0.2.0.tar.gz] ([export:downloads/EOxServer_NEST/EOxServer_NEST_full-0.2.0.md5 md5]) (88MB)
+* [EOxServer_NEST-0.2.0.tar.gz](https://eoxserver.org/export/2523/downloads/EOxServer_NEST/EOxServer_NEST-0.2.0.tar.gz) ([md5](https://eoxserver.org/export/2523/downloads/EOxServer_NEST/EOxServer_NEST-0.2.0.md5)) (9MB)
+* [EOxServer_NEST_autotest-0.2.0.tar.gz](https://eoxserver.org/export/2523/downloads/EOxServer_NEST/EOxServer_NEST_autotest-0.2.0.tar.gz) ([md5](https://eoxserver.org/export/2523/downloads/EOxServer_NEST/EOxServer_NEST_autotest-0.2.0.md5)) (69MB)
+* [EOxServer_NEST_schemas-0.2.0.tar.gz](https://eoxserver.org/export/2523/downloads/EOxServer_NEST/EOxServer_NEST_schemas-0.2.0.tar.gz) ([md5](https://eoxserver.org/export/2523/downloads/EOxServer_NEST/EOxServer_NEST_schemas-0.2.0.md5)) (6MB)
+* [EOxServer_NEST_full-0.2.0.tar.gz](https://eoxserver.org/export/2523/downloads/EOxServer_NEST/EOxServer_NEST_full-0.2.0.tar.gz) ([md5](https://eoxserver.org/export/2523/downloads/EOxServer_NEST/EOxServer_NEST_full-0.2.0.md5)) (88MB)
 
-The development source is available at http://eoxserver.org/svn/branches/0.2-dev_nest or [source:branches/0.2-dev_nest].
+The development source is available at https://github.com/EOxServer/eoxserver/tree/0.2-dev_nest.
 
 # Installation
 
