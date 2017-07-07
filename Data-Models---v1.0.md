@@ -127,57 +127,53 @@ When used with ids referencing a `Coverage`, there is no change.
 
 In the capabilities document, all `Collection`s are displayed as separate `<Layer>` tags, with an associated time interval.
 
-When a `SamplesCollection` is associated with the `Collection`, then a nested `<Layer>` is added with the "\_BANDS"-postfix. Inside, a `<Dimensions>` tag is added where the `Sample`-names (or wavelengths, if available) are listed.
+When a `CollectionType` is associated with the `Collection`, then a nested `<Layer>` is added with the "\_BANDS"-postfix. Inside, a `<Dimensions>` tag is added where the `FieldType`-names of all `allowed_coverage_types` (or wavelengths, if available) are listed. Also for each `ProductType` in `allowed_product_types` all linked `BrowseType`s and `MaskType`s, a nested `<Layer>` is added with the postfix of the `name`.
 
-When the `Collection` is associated with a `SamplesCollection`, for each linked `RasterRenderStyle` and `MaskRenderStyle`, a nested `<Layer>` is added with the postfix of the styles name.
-
-In order to keep the size of the capabilities document sane, `Product`s and `Raster`s are not advertised as layers by default (we could introduce a `visible` flag here as-well).
+In order to keep the size of the capabilities document sane, `Product`s and `Coverage`s are not advertised as layers by default (we could introduce a `visible` flag here as-well).
 
 #### GetMap
 
 The behavior of `GetMap` depends on a variety different parameters:
 
- * The referenced objects type (`Collection`, `Product`, `Raster`)
+ * The referenced objects type (`Collection`, `Product`, `Coverage`)
  * The used postfix (e.g: "\_BANDS")
  * The used `dim_bands`/`dim_wavelength` parameter
  * The used `style` parameter
 
 | Type         | Postfix    | Behavior |
 |--------------|------------|----------|
-| `Collection` | *none*     | When there is a default `RasterRenderStyle`, then all `Product`s `Browse`s of that style will be rendered. All `Product`s that do not have such a `Browse`, the actual `Raster`s will be accessed and rendered accordingly (this also happens for `Raster`s not part of a `Product`). |
-| `Collection` | _< style > | The same as above, but instead of the default style, the named `RasterRenderStyle` is used |
-| `Collection` | _< mask >  | The `MaskRenderStyle` of the given name is used to determine what `Raster` masks are used and how they are rendered. The style parameter may be passed to indicate the desired color |
-| `Collection` | _BANDS     | Here, the `Raster`s will always be directly accessed (no `Browse`s used). |
-| `Collection` | _OUTLINES  | In this case the footprints of all `Product`s and `Raster`s not in `Product`s are rendered (again, the style parameter indicates the color) |
+| `Collection` | *none*     | When there is a default `BrowseType`, then all `Product`s `Browse`s of that type will be rendered. All `Product`s that do not have such a `Browse`, the actual `Coverage`s will be accessed and rendered accordingly. |
+| `Collection` | _< browse > | The same as above, but instead of the default style, the named `BrowseType` is used |
+| `Collection` | _< mask >  | The `MaskType` of the given name is used to determine what masks are used and how they are rendered. The style parameter may be passed to indicate the desired color |
+| `Collection` | _BANDS     | Here, the `Coverage`s will always be directly accessed (no `Browse`s used). |
+| `Collection` | _OUTLINES  | In this case the footprints of all `Product`s and `Coverage`s not in `Product`s are rendered (again, the style parameter indicates the color) |
 | `Product`    | *none*     | Similar to a whole `Collection`, just using the single `Product`. |
-| `Product`    | _< style > | Similar to a whole `Collection`, just using the single `Product`. |
+| `Product`    | _< browse > | Similar to a whole `Collection`, just using the single `Product`. |
 | `Product`    | _< mask >  | Similar to a whole `Collection`, just using the single `Product`. |
 | `Product`    | _BANDS     | Similar to a whole `Collection`, just using the single `Product`. |
 | `Product`    | _OUTLINES  | Similar to a whole `Collection`, just using the single `Product`. |
-| `Raster`     | *none*     | When there is a default `RasterRenderStyle`, this will be used to render the raster. |
-| `Raster`     | _< style > | The `Raster` will be rendered according to the `RasterRenderStyle` of that name. |
-| `Raster`     | _< mask >  | The `Raster`s mask of that name will be rendered according to the `MaskRenderStyle` of that name. |
-| `Raster`     | _BANDS     | The selected bands of the `Raster` will be used as either gray or red, green and blue colors. |
-| `Raster`     | _OUTLINES  | The footprint will be drawn (using the style parameter as color hint). |
+| `Coverage`   | *none*     | An exception report is generated and returned. |
+| `Coverage`   | _BANDS     | The selected bands of the `Coverage` will be used as either gray or red, green and blue colors. |
+| `Coverage`     | _OUTLINES  | The footprint will be drawn (using the style parameter as color hint). |
 
 ### Plain HTTP endpoints
 
-Direct download view for Browse Images
+Direct download view for `Browse`s.
 
 ### OpenSearch
 
 The initial OSDD provides URLs (for various formats, such as ATOM, RSS, JSON) that, once invoked, result in search results listing `Collection`s. Among other metadata, each item provides a URL to a `Collection` specific OSDD which in turn provides URLs for the aforementioned formats.
 
-These search URLs yield search result documents where each item refers to either a `Product` or `Raster` (that is in turn not part of a `Product`). `Raster`s inside of a `Product` are not expanded to result items themselves.
+These search URLs yield search result documents where each item refers to either a `Product` or `Coverage` (that is in turn not part of a `Product`). `Coverage`s inside of a `Product` are not expanded to result items themselves.
 
 The links included for each item are:
 
  * A link to the same item in the same format (self reference)
- * A link to the default WMS view of the `Product`/`Raster`
- * For each `RasterRenderStyle` and `MaskRenderStyle`, a link the associated WMS view
+ * A link to the default WMS view of the `Product`/`Coverage`
+ * For each `BrowseType` and `MaskType`, a link the associated WMS view
  * For Products:
   * A link to a `DescribeEOCoverageSet` for that `Product`
-  * For each entailed `Raster` a `GetCoverage` URL
+  * For each entailed `Coverage` a `GetCoverage` URL
 
 ***
 
@@ -189,21 +185,17 @@ Previously, it was possible to easily sub-class EOxServer models to add addition
 ## Changes in detail (and design decisions):
 
 * Remove `RectifiedStitchedMosaic`:
-  - Was not really used, can be substituted with `Collections` with both `Samples` and `Grid` set.
+  - Was not really used, in the future a `Mosaic` model can be introduced.
 * Remove `DatasetSeries`:
   - There never was any added value anyhow, and now, a `DatasetSeries` is becoming an abstract concept, but more on that below.
 * Remove `RectifiedDataset` and `ReferenceableDataset`:
-  - Both can be abstracted by a `Raster` with a `Grid` set or not
+  - Both can be abstracted by a `Coverage` with a `Grid` set or not
 
-* Rename `Coverage` to `Raster` (I am open for other opinions; `Dataset` would be an alternative but seems to be associated with too many other concepts)
+* Add `CollectionType`, `ProductType` and `CoverageType` models
 
-* Add `SamplesCollection` model
-  - Shall act as a collection for `Samples`, usage for e.g: to quickly check whether or not a `Raster` can be added to a `Collection` or to summarize all available "Bands" of a `Collection`.
+* Rename `RangeType` to `CoverageType`
 
-* Rename `RangeType` to `Samples`
-  - Add nullable FK to `SamplesCollection`
-
-* Rename `Band` to `Sample`
+* Rename `Band` to `FieldType`
   - Add nullable `wavelength` field
 
 * Changes to `Collection`:
