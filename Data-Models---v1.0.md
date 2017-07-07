@@ -8,29 +8,27 @@ After some thorough investigation of various requirements and concepts, I propos
 
 ## Proposed Models
 
-The core of the proposed changes orbit around the `Collection`, `Product` and "`Raster`" models. I'll explain in detail what they are meant to express:
+The core of the proposed changes orbit around the `Collection`, `Product` and `Coverage` models. In the following section, the models will be discussed in detail.
 
 ### `Collection`
 
 As the name implies collections are collections of data. They shall be both generic enough to group datasets of different structure, but also be specific enough to provide useful metadata about its contents and to prohibit errors early.
 
-It shall be able to put both `Product`s and `Rasters` into a `Collection`.
+It shall be able to put both `Product`s and `Coverages` into a `Collection`.
 
-A `Collection` *can* be associated with a `SamplesCollection`, which limits the types of `Products`/`Rasters` that can be inserted:
- - `Raster`s whose `Samples` is part of the `SamplesCollection`
- - `Product`s whose `SamplesCollection` is a subset of the `Collection`s `SamplesCollection`
+A `Collection` *can* be associated with a `CollectionType`, which limits the types of `Products`/`Coverages` that can be inserted: only `Products` whose `ProductType` is within the `CollectionTypes.allowed_product_types` and similarly with `Coverages`.
 
-A `Collection` can be associated with a `Grid`, which prohibits insertion of `Raster`s of different `Grid`s.
+A `Collection` can be associated with a `Grid`, which prohibits insertion of `Coverage`s of different `Grid`s.
 
 *Previously known as `DatasetSeries` and `RectifiedStitchedMosaic`*
 
 ### `Product`
 
-A `Product` is a grouping of `Raster`s of roughly the same spatio-temporal extent. The added benefit is to group said `Raster`s and to provide additional metadata that applies to all of them without the necessity to duplicate.
+A `Product` is a grouping of `Coverage`s of roughly the same spatio-temporal extent. The added benefit is to group said `Coverage`s and to provide additional metadata that applies to all of them without the necessity to duplicate.
 
 A `Product` can be inserted into any number of `Collection`s
 
-A `Product` *can* be associated with a `SamplesCollection`, which prohibits insertion of `Rasters` whose `Samples` are not part of the `SamplesCollection`.
+A `Product` *can* be associated with a `ProductType`, which prohibits insertion of `Coverage`s whose `CoverageType` is part of the `ProductType.allowed_coverage_types`.
 
 A whole Sentinel-2 SAFE container is a good example for a real-life `Product`.
 
@@ -40,21 +38,21 @@ A whole Sentinel-2 SAFE container is a good example for a real-life `Product`.
 
 This model adds additional searchable metadata to allow refined searches (e.g: in OpenSearch)
 
-### `Raster`
+### `Coverage`
 
-A `Raster` is an n-dimensional construct (2D for the time beeing) with at least one, but potentially more, sample properties. A `Raster` is not necessarily stored as a single file: the data can be split into separate files when necessary.
+A `Coverage` is an n-dimensional construct (2D for the time beeing) with at least one, but potentially more, sample properties. A `Coverage` is not necessarily stored as a single file: the data can be split into separate files when necessary.
 
-A `Raster` can be inserted into any number of `Collection`s, but can only be part of at most one `Product` (I'm not adamant on this, I just don't think that there will be a situation where a `Raster` is added to more than one `Product`).
+A `Coverage` can be inserted into any number of `Collection`s, but can only be part of at most one `Product` (I'm not adamant on this, I just don't think that there will be a situation where a `Coverage` is added to more than one `Product`).
 
-A `Raster` *can* be associated with a `Grid`, in this case it also has to have an `Origin`, to correctly place it on the `Grid`.
+A `Coverage` *can* be associated with a `Grid`, in this case it also has to have its `origin` properties set, to correctly place it on the `Grid`.
 
-A `Raster` *has to have* an associated `Samples` structure.
+A `Coverage` can be associated with a `CoverageType` structure. This allows to provide additional band-related metadata and the ability to insert it into a `Collection` or `Product` that limits insertion of `Coverage`s to that specific types.
 
 *Previously known as `RectifiedDataset` and `ReferenceableDataset`*
 
-### `RasterMetadata`
+### `CoverageMetadata`
 
-`Raster`s only have a limited amount of metadata associated (time interval and footprint, and, technically, `Grid` and `Samples`). This model allows for further detailed searches (used in e.g: OpenSearch)
+`Coverage`s only have a limited amount of metadata associated (time interval and footprint, and, technically, `Grid` and `CoverageType`). This model allows for further detailed searches (used in e.g: OpenSearch)
 
 ### `Browse`
 
@@ -63,7 +61,7 @@ A browse references a pre-computed image for display purposes. Though technicall
  * `Browse`s do not have an own identifier
  * There is always a specific style associated (with a sensible default), for which this `Browse` shall be used
 
-### `Sample`, `Samples` and `SamplesCollection`
+### `CollectionType`, `ProductType` and `CoverageType`
 
 These models give metadata about the entailed raster values of the associated `Collection`, `Product`, and `Raster`.
 
@@ -83,17 +81,13 @@ This model represents an n-dimensional (but limited to 2D for now) grid for geor
 
 *Previously known as `Extent`/`Projection`*
 
-### other models
+### `BrowseType`
 
-These models are not part of the `coverages` module, but are still somewhat related.
-
-#### `RasterRenderStyle`
-
-This model is linked with `Samples` to add information how to translate the values to an RGB view. For starters, this will just be selection of the used red, green and blue bands with a scaling value, but using color expression based syntax and color scales are thinkable as-well.
+This model is linked with a `ProductType` to add information how to translate the values to an RGB view. For starters, this will just be selection of the used red, green and blue bands with a scaling value, but using color expression based syntax and color scales are thinkable as-well.
 
 *This was previously known as `WMSRenderOptions` in the `services` app, but had some slight differences*
 
-#### `MaskRenderStyle`
+### `MaskType`
 
 This model is used to denote the presence and some rendering hints for vector- and bitmasks. Besides from the name of the mask type (like 'clouds', 'snow', 'validity'), a default color and mechanism (mask "in" or "out") can be specified.
 
@@ -103,29 +97,29 @@ This model is used to denote the presence and some rendering hints for vector- a
 
 ### WCS (*not* EO-WCS)
 
-For plain WCS there is little change with the exception that `Coverage`s are now called `Raster`s and only `Raster`s with a  `Grid` will be advertised in `GetCapabilities` and rendered in `GetCoverage`.
+For plain WCS there is little change with the exception that `Coverage`s with a  `Grid` will be advertised in `GetCapabilities` and rendered in `GetCoverage`.
 
 ### EO-WCS
 
 #### GetCapabilities
 
-`Collection`s will be advertised in the `GetCapabilities` as `DatasetSeries` or `RectifiedStitchedMosaic` (when a `Grid` and `SamplesCollection` is associated).
+`Collection`s will be advertised in the `GetCapabilities` as `DatasetSeries`.
 
 `Product`s are not advertised (we could think of a `visible` flag; then they could be advertised as `DatasetSeries`)
 
-`Raster`s are not advertised (we could also use a `visible` flag, then the `Raster` is advertised either as a `RectifiedDataset` or `ReferenceableDataset`, depending on whether or not it is associated with a `Grid`)
+`Coverage`s are not advertised (we could also use a `visible` flag, then the `Coverage` is advertised either as a `RectifiedDataset` or `ReferenceableDataset`, depending on whether or not it is associated with a `Grid`)
 
 #### DescribeCoverage/GetCoverage
 
-Only works for `Raster`s, with no notable changes to the currently implemented solution.
+Only works for `Coverage`s, with no notable changes to the currently implemented solution.
 
 #### DescribeEOCoverageSet
 
-As we have already established, `Collection`s are either `DatasetSeries` or `RectifiedStitchedMosaic`s, so using an identifier referencing a `Collection` will include all `Product`s as sub-`DatasetSeries` and all `Raster`s (either directly associated or via its `Product`s) are displayed as `RectifiedDataset`s/`ReferenceableDataset`s (depending on the prevalence of a `Grid`).
+As we have already established, `Collection`s are either `DatasetSeries` or `RectifiedStitchedMosaic`s, so using an identifier referencing a `Collection` will include all `Product`s as sub-`DatasetSeries` and all `Coverage`s (either directly associated or via its `Product`s) are displayed as `RectifiedDataset`s/`ReferenceableDataset`s (depending on the prevalence of a `Grid`).
 
-Similarly, using an id for a `Product` will result in a list of all `Raster`s as datasets.
+Similarly, using an id for a `Product` will result in a list of all `Coverage`s as datasets.
 
-When used with ids referencing a `Raster`, there is no change.
+When used with ids referencing a `Coverage`, there is no change.
 
 ### EO-WMS
 
