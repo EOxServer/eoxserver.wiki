@@ -2,7 +2,7 @@
 
 After some thorough investigation of various requirements and concepts, I propose a list of changes to be implemented within EOxServer. The core reasons to do so are:
 
-1. Implement a Collection <-> Product <-> "Coverage" model (the previous "Collection" <-> "Coverage" one was simply not fine grained enough to express the complex structure of various EO products)
+1. Implement a Collection <-> Product <-> Coverage model (the previous "Collection" <-> "Coverage" one was simply not fine grained enough to express the complex structure of various EO products)
 2. Get rid of unnecessarily complex structure to both reduce the said complexity and improve the performance
 3. Get away from the "Coverage" data model (see 1.). This does *not* mean we abandon WCS, but allows us more freedom when dealing with too complex datasets and still map those to the coverages model where possible and appropriate.
 
