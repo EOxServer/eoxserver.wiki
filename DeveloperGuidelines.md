@@ -2,7 +2,7 @@ This is a non-exhaustive growing collection of general developer guidelines.
 
 # Continuous Integration
 
-We're using Travis CI for Continuous Integration of all release branches and master. Please make sure you don't break the builds.
+We're using GitHub Actions for Continuous Integration of all release branches and master. Please make sure you don't break the builds.
 
 # Committing to the EOxServer GIT repository and pushing to GitHub
 
