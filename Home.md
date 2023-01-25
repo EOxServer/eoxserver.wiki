@@ -9,8 +9,7 @@ EOxServer's mission: *_To provide an Open Source software framework to ease the 
 * Open Standard services:              Open in the sense of freely available; Open Geospatial Consortium (OGC); OpenSearch, WMS, WCS, EO-WMS, EO-WCS
 * efficient exploitation by users:     User defined sub-setting; view and download
 
-Work on EOxServer has been partly funded by the [European Space Agency (ESA)](http://www.esa.int/esaMI/ESRIN_SITE/) in the frame of the [HMA-FO](http://wiki.services.eoportal.org/tiki-index.php?page=HMA-FO) and [O3S](http://wiki.services.eoportal.org/tiki-index.php?page=O3S) projects.
-[![HMA Logo](https://raw.github.com/wiki/EOxServer/EOxServer/images/HMA_Logo.jpg)](http://rssportal.esa.int/tiki-index.php?page=Open%20Software)
+Work on EOxServer has been partly funded by the [European Space Agency (ESA)](http://www.esa.int/esaMI/ESRIN_SITE/)
 
 # EOxServer Technical Details
 
