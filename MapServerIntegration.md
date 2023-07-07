@@ -1,1 +1,0 @@
-[MapServer Ticket for WCS 2.0 support](http://trac.osgeo.org/mapserver/ticket/3595)
